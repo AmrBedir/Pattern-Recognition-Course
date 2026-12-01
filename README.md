@@ -8,7 +8,6 @@
   <img src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white" alt="scikit-learn">
   <img src="https://img.shields.io/badge/OpenCV-Vision-5C3EE8?logo=opencv&logoColor=white" alt="OpenCV">
   <img src="https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white" alt="Jupyter">
-  <a href="https://github.com/AmrBedir/Pattern-Recognition-Course/releases/tag/v1.0"><img src="https://img.shields.io/badge/Release-v1.0%20Pre--trained%20Models-2a78d6" alt="Release v1.0"></a>
   <img src="https://img.shields.io/github/license/AmrBedir/Pattern-Recognition-Course?color=1baf7a" alt="License">
 </p>
 
@@ -16,7 +15,7 @@
 
 This repository brings together everything we built for our **4th-year Pattern Recognition** college course — the **Arabic Sign Language (ArASL) Recognition** final project (built jointly by **Amr Bedir Taher** and **Karoline Rushdy Makary**), along with the **Gender Recognition** and **Quran Reciter Audio Recognition** section labs, cleaned up and organized in one place.
 
-We're sharing this openly so fellow students taking the course after us can explore real end-to-end Pattern Recognition pipelines (classical computer vision with HOG features, audio MFCC classification, and Flask deployment), run the pre-trained models immediately, and build on top of our work. 💙
+We're sharing this openly so fellow students taking the course after us can explore real end-to-end Pattern Recognition pipelines (classical computer vision with HOG features, audio MFCC classification, and Flask deployment), train every model locally from scratch in minutes, and build on top of our work. 💙
 
 <div dir="rtl">
 
@@ -24,7 +23,7 @@ We're sharing this openly so fellow students taking the course after us can expl
 
 الريبو دي بتجمع شغلنا في مادة **Pattern Recognition** في **سنة رابعة** في الكلية: مشروع المادة النهائي للتعرف على **لغة الإشارة العربية (ArASL)** — واللي اشتغلنا عليه ودرّبنا موديلاته سوا أنا وزميلتي **كارولين رشدي مكاري** — بالإضافة لسكاشن **التعرف على الجنس من ملامح الوجه (Gender Recognition)** و**تصنيف قراء القرآن الكريم من الصوت (Audio Recognition)**.
 
-نشرنا الشغل ده **كمساهمة منّا لزمايلنا الطلبة** وأي حد هياخد المادة بعدنا، عشان يلاقي مرجع عملي ومرتب يقدر يشغّل منه الموديلات الجاهزة على طول أو يتعلّم منه خطوات استخراج الميزات وتدريب الموديلات وبناء واجهة ويب.
+نشرنا الشغل ده **كمساهمة منّا لزمايلنا الطلبة** وأي حد هياخد المادة بعدنا، عشان يلاقي مرجع عملي ومرتب يقدر يدرّب منه الموديلات بنفسه خطوة بخطوة، ويتعلّم استخراج الميزات وتقييم الموديلات وبناء واجهة ويب.
 
 ونيتنا إن الريبو دي تكون **أثر طيب وصدقة جارية** عننا. لو استفدت منها، متنساش تدعيلنا دعوة حلوة 🤲
 
@@ -63,9 +62,8 @@ Special thanks and appreciation to **Dr. Sara Emara**, our Pattern Recognition c
 - [Course Sections](#-course-sections)
   - [1. Gender Recognition (Computer Vision)](#-1-gender-recognition-computer-vision)
   - [2. Audio Recognition (Quran Reciter Classification)](#-2-audio-recognition-quran-reciter-classification)
-- [Pre-trained Models (v1.0 Release)](#-pre-trained-models-v10-release)
-- [Getting Started](#️-getting-started)
 - [Datasets](#-datasets)
+- [Getting Started & How to Train Everything Yourself](#️-getting-started--how-to-train-everything-yourself)
 - [Contributing](#-contributing)
 - [License](#-license)
 
@@ -211,76 +209,141 @@ Located in [`sections/audio-recognition/`](sections/audio-recognition/), providi
 
 ---
 
-## 📦 Pre-trained Models (`v1.0` Release)
+## 📚 Datasets
 
-Because the trained `.pkl` and `.joblib` model files exceed GitHub's 100 MB per-file Git limit, we host all pre-trained models trained by **Amr & Karoline** in the **[`v1.0` GitHub Release](https://github.com/AmrBedir/Pattern-Recognition-Course/releases/tag/v1.0)**:
+The full datasets and large trained model binaries (`.pkl` / `.joblib`) are excluded from Git so the repository stays lightweight (**~3.8 MB**). Download the datasets below and place them in the exact folders shown — every script and notebook trains and saves its model automatically on the first run.
 
-| Model File | Size | Target Location in Repo | Used By |
-|---|---|---|---|
-| `arasl_svm_model.pkl` | ~332.5 MB | `project-arasl/arasl_svm_model.pkl` | `project-arasl/app_svm.py` & `scripts/make_figures.py --svm` |
-| `arasl_knn_model.joblib` | ~689.8 MB | `project-arasl/arasl_knn_model.joblib` | `project-arasl/app_knn.py` |
-| `arasl_randomforest_model.joblib` | ~1.61 GB | `project-arasl/arasl_randomforest_model.joblib` | `project-arasl/app_randomforest.py` |
-| `modelSVC.pkl` | ~420.6 MB | `sections/gender-recognition/modelSVC.pkl` | `02_gender_recognition_optimized_v2.ipynb` (with `models/feature_scaler2.pkl`) |
+| Dataset | Size / Scope | Used In | Download Link | Target Local Path |
+|---|---|---|---|---|
+| **ArASL (Arabic Sign Language)** | 54,049 images · 32 classes (~58 MB) | `project-arasl/` | [Mendeley Data — ArASL (ArSL2018)](https://data.mendeley.com/datasets/y7pckrw6z2/1) *(or [Kaggle mirrors](https://www.kaggle.com/search?q=Arabic+Sign+Language+ArASL))* | `project-arasl/ArASL_Database/<class_name>/` |
+| **Gender Recognition Dataset** | `Train` / `Validation` / `Test` splits (~220 MB) | `sections/gender-recognition/` | [Kaggle — Gender Recognition Dataset](https://www.kaggle.com/datasets/rashikrahmanpritom/gender-recognition-dataset) | `sections/gender-recognition/archive/` |
+| **Quran Reciter Audio** | Custom MP3 recordings per reciter | `sections/audio-recognition/` | Prepare your own MP3 recitations (e.g. [MP3Quran](https://mp3quran.net/)) | Pass file paths in `complete_dataset_pipeline.py` |
 
-> If you prefer to retrain from scratch instead of downloading the release models, simply place the dataset (`ArASL_Database/` inside `project-arasl/` or `archive/` inside `sections/gender-recognition/`) and run the script or notebook — it will train and save the model automatically.
+> **Note:** A lightweight preview (`project-arasl/sample_data/` with 96 images, 3 per class) and small tutorial scaler/model files (`sections/gender-recognition/models/`) are already included in the repository. Datasets belong to their respective authors and are referenced strictly for educational use.
 
 ---
 
-## ⚙️ Getting Started
+## ⚙️ Getting Started & How to Train Everything Yourself
 
-**1. Clone the repository**
+### Step 1: Clone & Install Dependencies
 
 ```bash
 git clone https://github.com/AmrBedir/Pattern-Recognition-Course.git
 cd Pattern-Recognition-Course
-```
 
-**2. Create a virtual environment & install dependencies**
-
-```bash
+# Create and activate a virtual environment (recommended)
 python -m venv .venv
-# Windows
+# Windows:
 .venv\Scripts\activate
-# macOS / Linux
+# macOS / Linux:
 source .venv/bin/activate
+```
 
+Install the dependencies for the part you want to run (or `pip install -r requirements.txt` for all core packages):
+
+```bash
+# 1. ArASL Project
 pip install -r project-arasl/requirements.txt
-```
 
-*(For audio recognition scripts, install `pip install -r sections/audio-recognition/requirements.txt`; for gender recognition notebooks, install `pip install -r sections/gender-recognition/requirements.txt`.)*
+# 2. Gender Recognition Notebooks
+pip install -r sections/gender-recognition/requirements.txt
 
-**3. Run the Arabic Sign Language Web App**
-
-Download `arasl_svm_model.pkl` (or the k-NN / Random Forest model) from the [`v1.0` Release](https://github.com/AmrBedir/Pattern-Recognition-Course/releases/tag/v1.0) into `project-arasl/`, then run:
-
-```bash
-cd project-arasl
-python app_svm.py
-# Or: python app_knn.py
-# Or: python app_randomforest.py
-```
-
-Open **`http://127.0.0.1:5000`** in your browser and test with images from `project-arasl/test_data/` or `project-arasl/sample_data/`.
-
-**4. Regenerate README Figures (Optional)**
-
-```bash
-python scripts/make_figures.py
-# Include the live SVM prediction demo figure:
-python scripts/make_figures.py --svm project-arasl/arasl_svm_model.pkl
+# 3. Audio Recognition Pipeline
+pip install -r sections/audio-recognition/requirements.txt
 ```
 
 ---
 
-## 📚 Datasets
+### Step 2: Train & Run the ArASL Sign Language Project (`project-arasl/`)
 
-| Dataset | Used In | Source |
-|---|---|---|
-| **ArASL (Arabic Sign Language)** (54,049 images, 32 classes) | `project-arasl/` | [Mendeley Data — ArASL](https://data.mendeley.com/datasets/y7pckrw6z2/1) (96 sample images included in `project-arasl/sample_data/`) |
-| **Gender Recognition Dataset** (`Train` / `Validation` / `Test`) | `sections/gender-recognition/` | [Kaggle — Gender Recognition Dataset](https://www.kaggle.com/datasets/rashikrahmanpritom/gender-recognition-dataset) |
-| **Quran Reciter Audio** | `sections/audio-recognition/` | Custom MP3 recordings prepared via `standalone_converter_splitter.py` |
+1. Download the **ArASL** dataset from [Mendeley Data](https://data.mendeley.com/datasets/y7pckrw6z2/1) and extract the 32 class folders (`ain`, `al`, `aleff`, ..., `zay`) into **`project-arasl/ArASL_Database/`**:
+   ```text
+   project-arasl/
+   └── ArASL_Database/
+       ├── ain/
+       ├── al/
+       ├── aleff/
+       └── ... (32 folders total)
+   ```
+2. Run any of the three Flask apps from inside `project-arasl/`:
+   ```bash
+   cd project-arasl
 
-Datasets belong to their respective authors and are referenced strictly for educational use.
+   # Best accuracy (96.74%) — SVM (RBF, C=10)
+   python app_svm.py
+
+   # Or k-NN (k=5, 96.01%)
+   python app_knn.py
+
+   # Or Random Forest (150 trees, 94.21%)
+   python app_randomforest.py
+   ```
+3. **What happens automatically on the first run:**
+   - The script checks for a saved model file (`arasl_svm_model.pkl`, `arasl_knn_model.joblib`, or `arasl_randomforest_model.joblib`).
+   - When it doesn't exist yet, it reads `ArASL_Database/`, extracts 1,764-dim HOG features, runs an 80/20 split, trains and evaluates the classifier, generates the confusion matrix & distribution charts, and **saves the trained model to disk** so subsequent launches load in seconds!
+4. Open **`http://127.0.0.1:5000`** in your browser and test with images from `project-arasl/test_data/` or `project-arasl/sample_data/`.
+   *(In `app_svm.py`, visiting `/force_retrain` deletes the cached model and retrains from scratch.)*
+
+---
+
+### Step 3: Train Gender Recognition (`sections/gender-recognition/`)
+
+1. Download the [Gender Recognition Dataset](https://www.kaggle.com/datasets/rashikrahmanpritom/gender-recognition-dataset) from Kaggle and extract it into **`sections/gender-recognition/archive/`** so it contains `Train/Train/`, `Validation/Validation/`, and `Test/Test/`.
+2. Open any notebook in Jupyter / VS Code / Google Colab:
+   - [`00_gender_recognition_tutorial.ipynb`](sections/gender-recognition/00_gender_recognition_tutorial.ipynb) — start here if you want to learn step by step (remember to set `DATASET_PATH = r'archive'`).
+   - [`01_gender_recognition_optimized.ipynb`](sections/gender-recognition/01_gender_recognition_optimized.ipynb) or [`02_gender_recognition_optimized_v2.ipynb`](sections/gender-recognition/02_gender_recognition_optimized_v2.ipynb) — faster parallel & cached HOG extraction.
+3. Choose your speed `MODE` in Step 3 of the optimized notebook:
+   - `'LEARNING'` (500 images/class, ~2–3 min, ~87% accuracy)
+   - `'MEDIUM'` (2,000 images/class, ~8–10 min, ~91% accuracy)
+   - `'FULL'` (all images, ~10–15 min, ~93% accuracy)
+4. Run all cells — the notebook trains **SVM (RBF)** and **Gradient Boosting** (and optionally Random Forest / k-NN), compares them, saves the model + `StandardScaler`, and lets you test on images or live webcam using `haarcascade_frontalface_default.xml`.
+
+---
+
+### Step 4: Train Quran Reciter Audio Recognition (`sections/audio-recognition/`)
+
+1. Gather MP3 recordings for each reciter you want to classify (e.g., 3+ reciters) and update `reciter_files` inside [`complete_dataset_pipeline.py`](sections/audio-recognition/complete_dataset_pipeline.py):
+   ```python
+   reciter_files = {
+       'Reciter_1': 'path/to/reciter1.mp3',
+       'Reciter_2': 'path/to/reciter2.mp3',
+       'Reciter_3': 'path/to/reciter3.mp3',
+   }
+   ```
+2. **Build the dataset & extract features** (converts MP3 → 16 kHz mono WAV, splits into 10-second chunks, extracts MFCC & spectral features into `quran_reciter_dataset/`):
+   ```bash
+   cd sections/audio-recognition
+   python complete_dataset_pipeline.py
+   ```
+   *(Or use `python standalone_converter_splitter.py` if you only want to convert/split audio files interactively.)*
+3. **Train & compare 8 ML models** (saves the best model, `label_encoder.pkl`, and `scaler.pkl` to `training_results/models/`):
+   ```bash
+   python ml_training_script.py
+   ```
+4. **Run predictions on new audio files:**
+   ```bash
+   python model_prediction_script.py
+   ```
+
+---
+
+### Step 5: Regenerate README Figures (Optional)
+
+```bash
+python scripts/make_figures.py
+# Include the live SVM prediction demo once arasl_svm_model.pkl is trained:
+python scripts/make_figures.py --svm project-arasl/arasl_svm_model.pkl
+```
+
+<div dir="rtl">
+
+### 💡 ملخص سريع للتدريب والتشغيل بالعربي
+
+1. **مشروع لغة الإشارة (ArASL):** حمّل داتاسيت ArASL من Mendeley وفكها جوه `project-arasl/ArASL_Database/`، وبعدها شغّل `python app_svm.py` (أو `app_knn.py` / `app_randomforest.py`). السكريبت هيدرّب الموديل ويحفظه تلقائيًا في أول مرة ويفتحلك الواجهة على `http://127.0.0.1:5000`.
+2. **تحديد الجنس (Gender Recognition):** حمّل الداتاسيت من Kaggle وفكها جوه `sections/gender-recognition/archive/`، واختار `MODE` (`LEARNING` أو `MEDIUM` أو `FULL`) وشغّل النوتبوك.
+3. **التعرف على القراء (Audio Recognition):** حط ملفات الـ MP3 في `complete_dataset_pipeline.py` وشغّله لتجهيز الداتاسيت والميزات، وبعدها `ml_training_script.py` لتدريب ومقارنة 8 موديلات، وبعدها `model_prediction_script.py` للاختبار.
+
+</div>
 
 ---
 

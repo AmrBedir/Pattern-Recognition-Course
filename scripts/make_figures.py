@@ -5,7 +5,7 @@ Usage (from the repo root):
     python scripts/make_figures.py --svm project-arasl/arasl_svm_model.pkl   # also draws the live prediction demo
 
 The model metrics below were read from the trained models saved by each app
-(see the v1.0 release). The prediction demo needs the SVM model file.
+(train via app_*.py with ArASL_Database). The prediction demo needs the SVM model file.
 """
 import argparse
 import os
