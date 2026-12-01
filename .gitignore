@@ -4,6 +4,7 @@
 !sections/gender-recognition/models/*.pkl
 
 # Full datasets & archives (kept locally, not in the repo)
+archives/
 ArASL_Database/
 archive/
 quran_reciter_dataset/
