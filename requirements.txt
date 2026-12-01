@@ -1,0 +1,17 @@
+# Core dependencies across project-arasl, gender-recognition, and figure generation
+flask
+numpy
+pandas
+scipy
+scikit-learn
+scikit-image
+opencv-python
+matplotlib
+seaborn
+joblib
+tqdm
+
+# Audio recognition extras (see also sections/audio-recognition/requirements.txt)
+librosa
+soundfile
+python-speech-features

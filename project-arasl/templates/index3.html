@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArASL Recognition | PR Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-sign-language"></i>
+                <span>ArASL-PR</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#translator" class="nav-link">Translator</a>
+                <a href="#documentation" class="nav-link">Documentation</a>
+                <a href="#about" class="nav-link">About</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Arabic Sign Language Recognition</h1>
+                <p class="hero-subtitle">
+                    An advanced Pattern Recognition system designed to bridge the communication gap. This tool uses the <strong>K-Nearest Neighbors (KNN)</strong> algorithm to translate images of Arabic Sign Language hand gestures into text instantly.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">{{ metrics.dataset_size|default('0') }}</span>
+                        <span class="stat-label">Images Processed</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ metrics.accuracy|default('0') }}%</span>
+                        <span class="stat-label">Model Accuracy</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">{{ metrics.num_classes|default('0') }}</span>
+                        <span class="stat-label">Characters</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="brain-animation">
+                    <i class="fas fa-hand-paper"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard-section">
+            <h2 class="section-title">Performance Metrics</h2>
+            
+            <div class="dashboard-grid">
+                <div class="analytics-column">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Accuracy</h3>
+                                <div class="metric-value">{{ metrics.accuracy|default('0') }}%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-double"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Precision</h3>
+                                <div class="metric-value">{{ metrics.precision|default('0') }}%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-undo"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Recall</h3>
+                                <div class="metric-value">{{ metrics.recall|default('0') }}%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-wave-square"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>F1-Score</h3>
+                                <div class="metric-value">{{ metrics.f1_score|default('0') }}%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Confusion Matrix</h3>
+                                </div>
+                            <div class="chart-content">
+                                {% if metrics.cm_image %}
+                                    <img src="data:image/png;base64,{{ metrics.cm_image }}" alt="Confusion Matrix">
+                                {% else %}
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                        <p>Training KNN Model...</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Class Distribution</h3>
+                                </div>
+                            <div class="chart-content">
+                                {% if metrics.dist_image %}
+                                    <img src="data:image/png;base64,{{ metrics.dist_image }}" alt="Class Distribution">
+                                {% else %}
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-pie"></i>
+                                        <p>Loading Chart...</p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="translator" class="interaction-column">
+                    <div class="diagnostic-card">
+                        <div class="card-header">
+                            <h2>Sign Translator</h2>
+                            <p>Upload an image of a hand sign to translate</p>
+                        </div>
+                        
+                        <div class="upload-container">
+                            <div class="upload-area" id="drop-area">
+                                <input type="file" id="file-input" accept="image/*" hidden>
+                                <div class="upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <h3>Upload Hand Image</h3>
+                                <p>Drag & drop or click to browse</p>
+                                <img id="image-preview" src="#" alt="Preview" style="display: none;">
+                            </div>
+                            
+                            <div class="upload-actions">
+                                <button id="predict-btn" class="primary-btn">
+                                    <i class="fas fa-language"></i>
+                                    Translate
+                                </button>
+                                <button id="clear-btn" class="secondary-btn">
+                                    <i class="fas fa-eraser"></i>
+                                    Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="result-container" id="result-card" style="display:none;">
+                            <div class="result-header">
+                                <h3>Translation Result</h3>
+                            </div>
+                            
+                            <div id="loading" class="loader-container" style="display: none;">
+                                <div class="loader"></div>
+                                <p>Analyzing Gesture (Calculating Distances)...</p>
+                            </div>
+                            
+                            <div id="result-content">
+                                <div class="final-verdict">
+                                    <span class="verdict-label">Predicted Character</span>
+                                    <div class="verdict-value" id="prediction-text">--</div>
+                                    <div class="confidence-level">
+                                        <span class="confidence-label">Confidence:</span>
+                                        <span id="confidence-value">--%</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="probability-breakdown">
+                                    <h4>Top Matches</h4>
+                                    <div class="probabilities-list" id="detailed-probs-list"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="documentation" class="documentation-section">
+            <h2 class="section-title">Documentation</h2>
+            
+            <div class="doc-tabs">
+                <button class="tab-btn active" data-tab="methodology">How it Works</button>
+                <button class="tab-btn" data-tab="tech">Technology</button>
+            </div>
+            
+            <div class="tab-content active" id="methodology-tab">
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>Workflow</h3>
+                        <div class="workflow-steps">
+                            <div class="step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Image Preprocessing & Feature Extraction</h4>
+                                    <ul>
+                                        <li>Images are converted to Grayscale.</li>
+                                        <li>Resized to 64x64 pixels.</li>
+                                        <li><strong>HOG Extraction:</strong> Extracting shape features (Histogram of Oriented Gradients) to focus on hand edges.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>KNN Classification</h4>
+                                    <ul>
+                                        <li>Algorithm: <strong>K-Nearest Neighbors (KNN)</strong>.</li>
+                                        <li>Metric: <strong>Euclidean Distance</strong> (calculates similarity between feature vectors).</li>
+                                        <li>Logic: The system finds the 5 closest training images and takes a majority vote.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tech-tab">
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div class="doc-content">
+                        <h3>Tech Stack</h3>
+                        <div class="tech-stack">
+                            <div class="tech-badges">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Flask</span>
+                                <span class="tech-badge">Scikit-Learn (KNN)</span>
+                                <span class="tech-badge">Joblib</span>
+                                <span class="tech-badge">OpenCV & HOG</span>
+                                <span class="tech-badge">HTML5/CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <div class="team-info" style="width: 100%;">
+                    <div class="developer-info">
+                        <h4>Developed by</h4>
+                        <div class="developer-list">
+                            <div class="developer">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Amr Bedir Taher</span>
+                            </div>
+                            <div class="developer">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Karoline Rushdy Makary</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="disclaimer-box">
+            <div class="disclaimer-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <div class="disclaimer-content">
+                <strong>Note:</strong> 
+                This system is a prototype for educational purposes demonstrating Computer Vision and Machine Learning capabilities using KNN.
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 ArASL PR - Arabic Sign Language Recognition System.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Interactions Script ---
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        navToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Tabs
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Upload & Predict Logic
+        const fileInput = document.getElementById('file-input');
+        const dropArea = document.getElementById('drop-area');
+        const preview = document.getElementById('image-preview');
+        const predictBtn = document.getElementById('predict-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const resultCard = document.getElementById('result-card');
+        
+        dropArea.addEventListener('click', () => fileInput.click());
+        
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
+            dropArea.addEventListener(evt, (e) => { e.preventDefault(); e.stopPropagation(); });
+        });
+        
+        dropArea.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            fileInput.files = files;
+            handleFiles(files);
+        });
+        
+        fileInput.addEventListener('change', function() { handleFiles(this.files); });
+        
+        function handleFiles(files) {
+            const file = files[0];
+            if (file && file.type.match('image.*')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    dropArea.querySelector('.upload-icon').style.display = 'none';
+                    dropArea.querySelector('h3').style.display = 'none';
+                    dropArea.querySelector('p').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        clearBtn.addEventListener('click', () => {
+            fileInput.value = '';
+            preview.style.display = 'none';
+            dropArea.querySelector('.upload-icon').style.display = 'block';
+            dropArea.querySelector('h3').style.display = 'block';
+            dropArea.querySelector('p').style.display = 'block';
+            resultCard.style.display = 'none';
+        });
+        
+        predictBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) { alert('Please select an image first.'); return; }
+
+            resultCard.style.display = 'block';
+            document.getElementById('loading').style.display = 'flex';
+            document.getElementById('result-content').style.display = 'none';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/predict', { method: 'POST', body: formData });
+                const data = await response.json();
+
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('result-content').style.display = 'block';
+                
+                document.getElementById('prediction-text').innerText = data.final_prediction;
+                document.getElementById('prediction-text').className = 'verdict-value normal'; 
+                document.getElementById('confidence-value').innerText = `${data.confidence.toFixed(1)}%`;
+
+                const listContainer = document.getElementById('detailed-probs-list');
+                listContainer.innerHTML = '';
+
+                data.detailed_results.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'prob-row';
+                    const isMatch = item.class === data.final_prediction;
+                    
+                    row.innerHTML = `
+                        <div class="prob-label">
+                            <span>${item.class}</span>
+                            <span>${item.probability.toFixed(1)}%</span>
+                        </div>
+                        <div class="prob-bar-bg">
+                            <div class="prob-bar-fill" style="width: ${item.probability}%; background-color: ${isMatch ? '#4A90E2' : '#cbd5e0'};"></div>
+                        </div>
+                    `;
+                    listContainer.appendChild(row);
+                });
+            } catch (error) {
+                console.error(error);
+                document.getElementById('loading').style.display = 'none';
+                alert('Error processing image');
+            }
+        });
+    </script>
+</body>
+</html>

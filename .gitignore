@@ -1,0 +1,31 @@
+# Large pre-trained models (download from GitHub Releases v1.0)
+*.pkl
+*.joblib
+!sections/gender-recognition/models/*.pkl
+
+# Full datasets & archives (kept locally, not in the repo)
+ArASL_Database/
+archive/
+quran_reciter_dataset/
+training_results/
+test_models/
+*.zip
+*.rar
+*.npz
+*.npy
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+.env
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

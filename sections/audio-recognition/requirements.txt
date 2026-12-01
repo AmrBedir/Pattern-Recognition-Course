@@ -1,0 +1,12 @@
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn  
+librosa 
+spleeter 
+soundfile  
+python-speech-features
+tqdm
+joblib

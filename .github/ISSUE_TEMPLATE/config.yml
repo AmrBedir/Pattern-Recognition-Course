@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contributing Guide
+    url: https://github.com/AmrBedir/Pattern-Recognition-Course/blob/main/CONTRIBUTING.md
+    about: Read this before opening a pull request.

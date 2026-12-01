@@ -1,0 +1,24 @@
+name: Bug report
+description: Something in a notebook, script, or Flask app isn't working
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Which file?
+      placeholder: e.g., project-arasl/app_svm.py or sections/gender-recognition/02_gender_recognition_optimized_v2.ipynb
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Paste the error message or describe what went wrong.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python version / Environment
+      placeholder: e.g., Python 3.10, Windows 11, Google Colab
