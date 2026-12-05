@@ -1,4 +1,4 @@
-# Large pre-trained models (download from GitHub Releases v1.0)
+# Large trained models (each app or notebook trains and saves its own on the first run)
 *.pkl
 *.joblib
 !sections/gender-recognition/models/*.pkl

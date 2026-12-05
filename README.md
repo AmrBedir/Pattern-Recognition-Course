@@ -15,7 +15,7 @@
 
 This repository brings together everything we built for our **4th-year Pattern Recognition** college course — the **Arabic Sign Language (ArASL) Recognition** final project (built jointly by **Amr Bedir Taher** and **Karoline Rushdy Makary**), along with the **Gender Recognition** and **Quran Reciter Audio Recognition** section labs, cleaned up and organized in one place.
 
-We're sharing this openly so fellow students taking the course after us can explore real end-to-end Pattern Recognition pipelines (classical computer vision with HOG features, audio MFCC classification, and Flask deployment), train every model locally from scratch in minutes, and build on top of our work. 💙
+We're sharing this openly so fellow students taking the course after us can explore real end-to-end Pattern Recognition pipelines (classical computer vision with HOG features, audio MFCC classification, and Flask deployment), train every model locally from scratch, and build on top of our work. 💙
 
 <div dir="rtl">
 
@@ -189,7 +189,7 @@ Located in [`sections/gender-recognition/`](sections/gender-recognition/), progr
 |---|---|
 | [`00_gender_recognition_tutorial.ipynb`](sections/gender-recognition/00_gender_recognition_tutorial.ipynb) | Step-by-step tutorial: HOG feature extraction, `StandardScaler`, training SVM (`RBF`), Random Forest & Gradient Boosting, `GridSearchCV` hyperparameter tuning, and batch evaluation |
 | [`01_gender_recognition_optimized.ipynb`](sections/gender-recognition/01_gender_recognition_optimized.ipynb) | Optimized student version with configurable speed modes (`LEARNING`, `MEDIUM`, `FULL`), parallel/cached feature extraction, Haar Cascade face detection, and live webcam prediction |
-| [`02_gender_recognition_optimized_v2.ipynb`](sections/gender-recognition/02_gender_recognition_optimized_v2.ipynb) | Refined optimized pipeline configured to pair with the high-accuracy pre-trained `modelSVC.pkl` and `models/feature_scaler2.pkl` |
+| [`02_gender_recognition_optimized_v2.ipynb`](sections/gender-recognition/02_gender_recognition_optimized_v2.ipynb) | Refined version of the optimized pipeline (cleaner config, `Your Path` placeholders, extra classifiers to try) |
 | [`haarcascade_frontalface_default.xml`](sections/gender-recognition/haarcascade_frontalface_default.xml) | OpenCV Haar Cascade classifier for face localization |
 | [`models/`](sections/gender-recognition/models/) | Lightweight saved artifacts (`modelG.pkl`, `feature_scaler.pkl`, `feature_scaler2.pkl`) |
 
@@ -220,6 +220,31 @@ The full datasets and large trained model binaries (`.pkl` / `.joblib`) are excl
 | **Quran Reciter Audio** | Custom MP3 recordings per reciter | `sections/audio-recognition/` | Prepare your own MP3 recitations (e.g. [MP3Quran](https://mp3quran.net/)) | Pass file paths in `complete_dataset_pipeline.py` |
 
 > **Note:** A lightweight preview (`project-arasl/sample_data/` with 96 images, 3 per class) and small tutorial scaler/model files (`sections/gender-recognition/models/`) are already included in the repository. Datasets belong to their respective authors and are referenced strictly for educational use.
+
+### 📖 Citing the ArASL dataset
+
+The ArASL dataset (and the 96 sample images in `project-arasl/sample_data/`) is published under the [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license. If you use it, please cite the original authors:
+
+> G. Latif, N. Mohammad, J. Alghazo, R. AlKhalaf, and R. AlKhalaf, "ArASL: Arabic Alphabets Sign Language Dataset," *Data in Brief*, vol. 23, p. 103777, 2019. doi: [10.1016/j.dib.2019.103777](https://doi.org/10.1016/j.dib.2019.103777)
+>
+> Dataset: [doi:10.17632/y7pckrw6z2.1](https://doi.org/10.17632/y7pckrw6z2.1) (Mendeley Data)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@article{latif2019arasl,
+  title   = {ArASL: Arabic Alphabets Sign Language Dataset},
+  author  = {Latif, Ghazanfar and Mohammad, Nazeeruddin and Alghazo, Jaafar and AlKhalaf, Roaa and AlKhalaf, Rawan},
+  journal = {Data in Brief},
+  volume  = {23},
+  pages   = {103777},
+  year    = {2019},
+  doi     = {10.1016/j.dib.2019.103777}
+}
+```
+
+</details>
 
 ---
 
@@ -296,7 +321,9 @@ pip install -r sections/audio-recognition/requirements.txt
    - `'LEARNING'` (500 images/class, ~2–3 min, ~87% accuracy)
    - `'MEDIUM'` (2,000 images/class, ~8–10 min, ~91% accuracy)
    - `'FULL'` (all images, ~10–15 min, ~93% accuracy)
-4. Run all cells — the notebook trains **SVM (RBF)** and **Gradient Boosting** (and optionally Random Forest / k-NN), compares them, saves the model + `StandardScaler`, and lets you test on images or live webcam using `haarcascade_frontalface_default.xml`.
+4. Run all cells — the notebook trains **SVM (RBF)** and **Gradient Boosting** (and optionally Random Forest / k-NN), compares them, saves the best model + `StandardScaler` as `gender_classifier.pkl` and `scaler.pkl`, and the testing cells then load those two files so you can test on images or live webcam using `haarcascade_frontalface_default.xml`.
+
+> ⏱️ **Training time depends on the model and dataset size.** The SVM (with `probability=True`) and the Random Forest on the full datasets can take a long time on a laptop. Start with a smaller sample (`LEARNING` mode in the notebooks, or fewer images per class in the apps) while you experiment.
 
 ---
 
